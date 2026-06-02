@@ -1,0 +1,180 @@
+/* Variáveis de cores para facilitar manutenção e o tema escuro */
+:root {
+    --bg-color: #f4fcf6;
+    --text-color: #1b3823;
+    --primary-green: #2ae065;
+    --dark-green: #14532d;
+    --light-green: #dcfce7;
+    --card-bg: #ffffff;
+    --font-size-base: 16px;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0b1a10;
+    --text-color: #e2f8eb;
+    --primary-green: #4ade80;
+    --dark-green: #2ae065;
+    --light-green: #14532d;
+    --card-bg: #122a1a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    font-family: 'Merriweather', Georgia, serif; /* Fonte Tradicional */
+    font-size: var(--font-size-base);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Título Centralizado */
+.main-header {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.main-header h1 {
+    font-size: 2.8rem;
+    color: var(--dark-green);
+    border-bottom: 4px solid var(--primary-green);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+/* Layout em volta do título/imagem (Grid Responsivo) */
+.content-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+/* Quando a tela for grande, vira 3 colunas (Texto | Imagem | Texto) */
+@media (min-width: 768px) {
+    .content-layout {
+        grid-template-columns: 1fr 1.2fr 1fr;
+    }
+}
+
+.text-section {
+    font-size: 1.1rem;
+    text-align: justify;
+    padding: 15px;
+}
+
+.image-section img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 24px rgba(42, 224, 101, 0.2);
+    border: 3px solid var(--primary-green);
+}
+
+/* Seção de Estatísticas */
+.stats-section {
+    margin: 50px 0;
+    text-align: center;
+}
+
+.stats-section h2 {
+    color: var(--dark-green);
+    margin-bottom: 30px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-top: 5px solid var(--primary-green);
+}
+
+.stat-card h3 {
+    font-size: 2.5rem;
+    color: var(--dark-green);
+    margin-bottom: 10px;
+}
+
+/* Rodapé */
+.main-footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+    border-top: 1px solid var(--light-green);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Botão e Menu de Acessibilidade Flutuante */
+.accessibility-menu {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.access-trigger {
+    background-color: var(--primary-green);
+    color: #000;
+    border: none;
+    font-size: 1.5rem;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.access-options {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    position: absolute;
+    bottom: 65px;
+    right: 0;
+    background: var(--card-bg);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border: 1px solid var(--primary-green);
+}
+
+/* Exibe o menu ao passar o mouse ou focar */
+.accessibility-menu:hover .access-options,
+.accessibility-menu:focus-within .access-options {
+    display: flex;
+}
+
+.access-options button {
+    background-color: var(--light-green);
+    color: var(--dark-green);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.access-options button:hover {
+    background-color: var(--primary-green);
+    color: #000;
+}
